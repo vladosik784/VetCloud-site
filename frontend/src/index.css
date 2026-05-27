@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --primary: #006A66;
+  --primary-light: #3AAFA9;
+  --accent: #FF6B6B;
+  --text-dark: #1A1C19;
+  --text-muted: #5B5D74;
+  --text-light: #64748B;
+  --bg-main: #FAFAF5;
+  --bg-sidebar: #EEEEE9;
+  --bg-card: #F4F4EF;
+  --white: #FFFFFF;
+  --border: rgba(188, 201, 199, 0.20);
+  --gray-light: #E2E3DE;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.app-footer {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr; 
+  gap: 32px;
+  padding-bottom: 24px;
+}
+
+.footer-col h4 {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.footer-col p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+.footer-brand {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 8px;
+}

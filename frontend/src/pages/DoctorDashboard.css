@@ -1,0 +1,347 @@
+.doctor-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* --- Welcome Header --- */
+.doc-welcome-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.doc-welcome-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.doc-welcome-subtitle {
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.btn-new-appointment {
+  background: var(--primary);
+  color: var(--white);
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+
+.btn-new-appointment:hover {
+  opacity: 0.9;
+}
+
+/* --- Stats Grid --- */
+.doc-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.doc-stat-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  border: 1px solid var(--border);
+}
+
+.doc-stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.doc-stat-icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.doc-stat-info span {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.doc-stat-info strong {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+/* --- Main Content (Schedule + Alert) --- */
+.doc-main-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.schedule-header h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.date-badge {
+  background: rgba(58, 175, 169, 0.15);
+  color: var(--primary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.schedule-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.schedule-card.active {
+  background: var(--white);
+  border: 1px solid var(--primary);
+  border-left: 6px solid var(--primary);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.time-block {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+  width: 60px;
+}
+
+.pet-mini-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.pet-mini-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.pet-mini-details h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.pet-mini-details span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.pet-mini-owner {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.schedule-actions {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.service-badge {
+  background: rgba(255, 107, 107, 0.1);
+  color: #AE2F34;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.service-badge.blue {
+  background: rgba(58, 175, 169, 0.1);
+  color: var(--primary);
+}
+
+.room-info {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.start-consultation-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* --- Clinic Alert --- */
+.clinic-alert {
+  background: var(--accent);
+  color: var(--white);
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px -5px rgba(255, 107, 107, 0.4);
+}
+
+.clinic-alert h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.clinic-alert p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.alert-btn {
+  background: transparent;
+  border: none;
+  color: #6D0010;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+/* --- Consultation Modal --- */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: var(--white);
+  border-radius: 24px;
+  width: 90%;
+  max-width: 600px;
+  padding: 32px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.modal-header h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.btn-close {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.btn-close:hover {
+  color: var(--text-dark);
+}
+
+.consultation-info {
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.client-notes-box {
+  background: rgba(255, 107, 107, 0.05);
+  border-left: 4px solid var(--accent);
+  padding: 16px;
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 20px;
+}
+
+.client-notes-box strong {
+  color: var(--accent);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.client-notes-box p {
+  font-size: 14px;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  margin-top: 32px;
+}
+
+@media (max-width: 1100px) {
+  .doc-main-layout { grid-template-columns: 1fr; }
+  .doc-stats-grid { grid-template-columns: 1fr; }
+}

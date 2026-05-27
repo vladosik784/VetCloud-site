@@ -1,0 +1,241 @@
+.schedule-page-container {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* --- Головна частина: Календар --- */
+.calendar-card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  border: 1px solid var(--border);
+}
+
+.calendar-header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.calendar-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-nav-month {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-dark);
+  transition: all 0.2s;
+}
+
+.btn-nav-month:hover {
+  background: var(--gray-light);
+}
+
+.current-month-label {
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* Сітка календаря */
+.big-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+
+.big-cal-day-header {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--bg-main);
+  margin-bottom: 12px;
+}
+
+.big-cal-cell {
+  aspect-ratio: 1 / 1;
+  background: var(--bg-main);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.big-cal-cell:hover:not(.empty) {
+  border-color: var(--primary-light);
+}
+
+.big-cal-cell.selected {
+  border-color: var(--primary);
+  background: var(--white);
+  box-shadow: 0 4px 12px rgba(0, 106, 102, 0.1);
+}
+
+.big-cal-cell.empty {
+  background: transparent;
+  cursor: default;
+}
+
+.cell-date-number {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.big-cal-cell.muted .cell-date-number {
+  color: var(--text-light);
+  opacity: 0.5;
+}
+
+/* Індикатори змін */
+.shift-indicator {
+  margin-top: auto;
+  background: rgba(58, 175, 169, 0.15);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.shift-indicator.afternoon {
+  background: rgba(255, 107, 107, 0.1);
+  color: #AE2F34;
+}
+
+/* --- Бічна панель: Деталі зміни --- */
+.shift-details-sidebar {
+  background: var(--bg-card);
+  border-radius: 24px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  position: sticky;
+  top: 24px;
+}
+
+.sidebar-heading {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.selected-date-display {
+  font-size: 15px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.no-shift-msg {
+  color: var(--text-light);
+  font-size: 14px;
+  font-style: italic;
+  padding: 24px 0;
+}
+
+.shift-info-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.shift-type-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.shift-time {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.shift-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.shift-meta-item strong {
+  color: var(--text-dark);
+}
+
+.btn-request-off {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  color: var(--text-dark);
+  border: 2px solid var(--gray-light);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-request-off:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 1100px) {
+  .schedule-page-container {
+    grid-template-columns: 1fr;
+  }
+  .shift-details-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .big-cal-grid {
+    gap: 4px;
+  }
+  .big-cal-cell {
+    padding: 8px;
+  }
+  .shift-indicator {
+    font-size: 9px;
+    padding: 2px 4px;
+  }
+}

@@ -1,0 +1,333 @@
+/* --- Layout --- */
+.auth-container {
+  display: flex;
+  width: 100%;
+  height: 100vh; /* Строго фиксируем высоту всего экрана */
+  overflow: hidden;
+}
+
+/* --- Left Banner --- */
+.auth-banner {
+  flex: 1;
+  position: relative;
+  background: url('/assets/images/auth_background.png') center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px; /* Чуть уменьшили для общей компактности */
+  overflow: hidden;
+}
+
+.auth-banner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, rgba(0, 106, 102, 0.40) 0%, rgba(255, 107, 107, 0.30) 100%);
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+
+.auth-banner-content {
+  position: relative;
+  z-index: 2;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+/* Стилизация логотипа как ссылки */
+.brand-link {
+  text-decoration: none;
+  color: var(--white);
+  display: inline-flex;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 30px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.brand-icon {
+  width: 30px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.banner-text h1 {
+  font-size: 52px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  max-width: 576px;
+}
+
+.banner-text p {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(250, 250, 245, 0.70);
+  letter-spacing: 0.35px;
+}
+
+/* --- Right Form Area --- */
+.auth-form-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px; /* Компактные отступы для исключения скролла */
+  background: var(--bg-main);
+  height: 100vh;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 448px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Tabs --- */
+.auth-tabs {
+  display: flex;
+  background: var(--bg-tabs);
+  padding: 6px;
+  border-radius: 12px;
+  margin-bottom: 24px; /* Уменьшили с 40px */
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.tab.active {
+  background: var(--white);
+  color: var(--primary);
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.tab:not(.active) {
+  color: var(--text-muted);
+}
+
+/* --- Form Header --- */
+.form-header {
+  margin-bottom: 20px; /* Уменьшили с 32px */
+}
+
+.form-header h2 {
+  font-size: 26px;
+  line-height: 32px;
+  margin-bottom: 4px;
+}
+
+.form-header p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* --- Form Fields --- */
+.input-group {
+  margin-bottom: 12px; /* Уменьшили с 20px, чтобы влезли все поля регистрации */
+  position: relative;
+}
+
+.input-field {
+  width: 100%;
+  padding: 14px 16px; /* Чуть более аккуратные инпуты */
+  background: var(--bg-input);
+  border: 2px solid #E2E3DE; /* Легкая серая обводка в неактивном состоянии */
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: var(--text-dark);
+  transition: all 0.3s ease;
+}
+
+.input-field::placeholder {
+  color: var(--text-light);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--white);
+}
+
+/* --- Блок отображения пароля --- */
+.show-password-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: -4px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  user-select: none;
+  width: max-content;
+}
+
+.show-password-container input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.show-password-text {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* --- Checkbox соглашений --- */
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.checkbox-group input {
+  margin-top: 2px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.checkbox-text {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* --- Submit Button --- */
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(169deg, #006A66 0%, #3AAFA9 100%);
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0px 4px 6px -4px rgba(0, 106, 102, 0.20), 0px 10px 15px -3px rgba(0, 106, 102, 0.20);
+  transition: opacity 0.3s ease;
+}
+
+.btn-submit:hover {
+  opacity: 0.9;
+}
+
+/* --- Divider --- */
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 16px 0;
+  color: var(--text-light);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #E2E3DE;
+}
+
+.divider span {
+  padding: 0 12px;
+}
+
+/* --- Social Logins --- */
+.social-logins {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.social-btn {
+  flex: 1;
+  padding: 12px;
+  background: var(--bg-input);
+  border: 1px solid #E2E3DE;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.3s;
+}
+
+.social-btn:hover {
+  background: #E2E3DE;
+}
+
+.auth-footer-text {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.auth-footer-text a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* --- Стили для поля телефона с префиксом --- */
+.phone-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.phone-prefix {
+  position: absolute;
+  left: 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Сдвигаем текст внутри инпута вправо, чтобы он не накладывался на +38 */
+.phone-input-wrapper .input-field {
+  padding-left: 55px; 
+}
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+  .auth-banner {
+    display: none;
+  }
+}

@@ -1,0 +1,283 @@
+.appointments-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  min-height: calc(100vh - 200px); /* Щоб плаваюча кнопка працювала коректно */
+}
+
+/* --- Заголовок та кнопка --- */
+.page-header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.page-title-main {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.btn-new-meeting {
+  background: var(--primary);
+  color: var(--white);
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+
+.btn-new-meeting:hover {
+  opacity: 0.9;
+}
+
+/* --- Панель фільтрів --- */
+.filters-toolbar {
+  display: flex;
+  gap: 16px;
+  background: transparent;
+  align-items: center;
+}
+
+.search-input-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 16px 14px 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.filter-select {
+  padding: 14px 36px 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235B5D74' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.btn-filter-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-dark);
+}
+
+.btn-filter-icon:hover {
+  background: var(--bg-main);
+}
+
+/* --- Таблиця записів --- */
+.appointments-data-table {
+  width: 100%;
+  background: var(--white);
+  border-radius: 20px;
+  border-collapse: collapse;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  border: 1px solid var(--border);
+}
+
+.appointments-data-table th {
+  background: var(--bg-card);
+  padding: 16px 24px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.appointments-data-table td {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--bg-main);
+  vertical-align: middle;
+}
+
+.appointments-data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.appointments-data-table tr:hover td {
+  background: rgba(0, 106, 102, 0.02);
+}
+
+/* Дані в клітинках */
+.cell-datetime strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.cell-datetime span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cell-pet {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cell-pet-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.cell-pet strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.cell-species {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.cell-owner strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.cell-owner span {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.cell-service {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+/* Status Badges */
+.status-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-in-progress {
+  background: rgba(245, 158, 11, 0.15);
+  color: #B45309;
+}
+
+.status-upcoming {
+  background: rgba(58, 175, 169, 0.15);
+  color: var(--primary);
+}
+
+.status-completed {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803D;
+}
+
+.status-cancelled {
+  background: rgba(255, 107, 107, 0.15);
+  color: #AE2F34;
+}
+
+.cell-action {
+  text-align: right;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.cell-action:hover {
+  color: var(--primary);
+}
+
+/* --- Плаваюча кнопка (Екстрені випадки) --- */
+.floating-alert-btn {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  background: var(--accent);
+  color: var(--white);
+  padding: 16px 24px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 10px 25px -5px rgba(255, 107, 107, 0.5);
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.2s ease;
+}
+
+.floating-alert-btn:hover {
+  transform: translateY(-4px);
+}
+
+.alert-asterisk {
+  font-size: 20px;
+  line-height: 1;
+}
